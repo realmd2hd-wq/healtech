@@ -76,7 +76,11 @@ export default function App() {
   useEffect(() => {
     let active = true;
     fetch('/api/studio')
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) return null;
+        return res.json();
+      })
       .then((payload: { data?: StudioDatabase | null } | null) => {
         if (!active || !payload?.data) return;
         if (
@@ -97,7 +101,7 @@ export default function App() {
         }
       })
       .catch(() => {
-        // Offline or dev preview fallback already loaded from localStorage/default
+        // Offline or static host fallback already loaded from localStorage/default
       });
     return () => {
       active = false;
@@ -124,7 +128,10 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(db),
       });
-      if (!res.ok) throw new Error('Save failed');
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        throw new Error('Save failed');
+      }
       setSaveStatusMessage(lang === 'ko' ? '저장 완료' : 'Saved');
       setTimeout(() => setSaveStatusMessage(null), 3000);
     } catch {
