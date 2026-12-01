@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --studio-bg: #ffffff;
+  --studio-surface: #f8fafc;
+  --studio-surface-elevated: #f1f5f9;
+  --studio-border: #e2e8f0;
+  --studio-text: #1e293b;
+  --studio-muted: #64748b;
+  --studio-accent: #ea580c;
+  --studio-accent-hover: #c2410c;
+  --studio-accent-contrast: #ffffff;
+  --studio-radius: 10px;
+  --font-display: "Plus Jakarta Sans", "Noto Sans KR", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans KR", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.studio-headline {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

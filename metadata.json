@@ -1,0 +1,6 @@
+{
+  "name": "(주) 힐텍메드 | Healtechmed",
+  "description": "메디칼·치과용 의료기기 수출입 및 인허가 컨설팅 전문 기업 — (주) 힐텍메드 (Healtechmed Co., Ltd.)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
